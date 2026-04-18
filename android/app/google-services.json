@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "928242961947",
+    "project_id": "gestion-tache-d9b9c",
+    "storage_bucket": "gestion-tache-d9b9c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:928242961947:android:82a9207f026eed8f86f2be",
+        "android_client_info": {
+          "package_name": "com.tache.myapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "928242961947-rru86kdfcn4lt386ats54nglffptgane.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.tache.myapp",
+            "certificate_hash": "286b40b7ef8526f3737034bb151d56b739252ad2"
+          }
+        },
+        {
+          "client_id": "928242961947-3mjj54je9u7r3dr36j9r2h0qiiou532r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBL6TVRJ2EJM6U-VczEzdFWV4J93-j9HRI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "928242961947-3mjj54je9u7r3dr36j9r2h0qiiou532r.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
