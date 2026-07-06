@@ -13,6 +13,7 @@ class Acceuil extends StatefulWidget {
 }
 
 class _AcceuilState extends State<Acceuil> {
+  
   @override
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
@@ -89,6 +90,7 @@ class _AcceuilState extends State<Acceuil> {
                       nom: data['name'],
                       description: data['description'],
                       date: formattedDate,
+                      priority: data['priority'],
                     );
                   }).toList(),
                 ),
@@ -180,15 +182,18 @@ class _AcceuilState extends State<Acceuil> {
   }
 }
 
-// 🎨 Couleurs priorité
+
 Color getPriorityColor(String priority) {
   switch (priority) {
     case "haute":
       return AppColors.secondaryColor;
+
     case "moyenne":
-      return AppColors.fourthColor;
-    case "basse":
       return AppColors.thirdColor;
+
+    case "basse":
+      return AppColors.fourthColor;
+
     default:
       return Colors.grey;
   }

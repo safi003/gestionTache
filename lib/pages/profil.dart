@@ -13,6 +13,17 @@ class Profil extends StatefulWidget {
 }
 
 class _ProfilState extends State<Profil> {
+  final TextEditingController nameController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+
+    final user = FirebaseAuth.instance.currentUser;
+
+    nameController.text = user?.displayName ?? "";
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = FirebaseAuth.instance.currentUser;
@@ -28,27 +39,80 @@ class _ProfilState extends State<Profil> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // 👤 Profil
-            Column(
+            Row(
               children: [
                 Icon(Icons.person_2_outlined, size: 80),
 
-                SizedBox(height: 8),
+                SizedBox(width: 8),
 
-                Text(
-                  user.displayName ?? "Nom inconnu",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      user.displayName ?? "Nom inconnu",
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    SizedBox(height: 5),
+
+                    Text(
+                      user.email ?? "Email inconnu",
+                      style: TextStyle(color: Colors.grey),
+                    ),
+                  ],
                 ),
 
-                SizedBox(height: 5),
+                Spacer(),
 
-                Text(
-                  user.email ?? "Email inconnu",
-                  style: TextStyle(color: Colors.grey),
+                IconButton(
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return AlertDialog(
+                          title: Text("Modifier le profil"),
+
+                          content: TextField(
+                            controller: nameController,
+                            decoration: InputDecoration(
+                              hintText: "Nouveau nom",
+                            ),
+                          ),
+
+                          actions: [
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pop(context);
+                              },
+                              child: Text("Annuler"),
+                            ),
+
+                            ElevatedButton(
+                              onPressed: () async {
+                                await user?.updateDisplayName(
+                                  nameController.text,
+                                );
+
+                                setState(() {});
+
+                                Navigator.pop(context);
+                              },
+                              child: Text("Enregistrer"),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                  icon: Icon(Icons.edit),
                 ),
               ],
             ),
 
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
 
             // 📊 compteur
             StreamBuilder<QuerySnapshot>(
@@ -116,14 +180,18 @@ class _ProfilState extends State<Profil> {
                     return TacheM(
                       color: getPriorityColor(data['priority']),
                       nom: data['name'],
+
                       onDelete: () {
                         FirebaseFirestore.instance
                             .collection('tache')
                             .doc(doc.id)
                             .delete();
                       },
+
                       onEdit: () {
-                        Navigator.pushNamed(context, '/task');
+                        Navigator.pushNamed(context, '/task',
+                          arguments: {'id': doc.id, 'data': data}
+                        );
                       },
                     );
                   }).toList(),
@@ -131,6 +199,8 @@ class _ProfilState extends State<Profil> {
               },
             ),
           ],
-        )));
+        ),
+      ),
+    );
   }
 }

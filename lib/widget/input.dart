@@ -12,7 +12,7 @@ class Input extends StatelessWidget {
       margin: EdgeInsets.only(top: 10),
       child: TextFormField(
         controller: controller,
-        style: TextStyle(fontSize: 10),
+        style: TextStyle(fontSize: 15),
         decoration: InputDecoration(
           // label: Text(label),
           hintText: info,

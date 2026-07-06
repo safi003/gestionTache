@@ -104,7 +104,7 @@ class _SignupState extends State<Signup> {
                               ?.updateDisplayName(nameController.text.trim());
 
                           // Naviguer vers l'écran principal
-                          Navigator.pushNamed(context, '/accueil');
+                          Navigator.pushNamed(context, '/home');
                         } on FirebaseAuthException catch (e) {
                           String message = '';
                           if (e.code == 'weak-password') {

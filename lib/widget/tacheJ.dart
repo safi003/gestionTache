@@ -6,6 +6,7 @@ class Tachej extends StatelessWidget {
   final String nom;
   final String description;
   final String date;
+  final String priority;
 
   const Tachej({
     super.key,
@@ -13,6 +14,7 @@ class Tachej extends StatelessWidget {
     required this.nom,
     required this.description,
     required this.date,
+    required this.priority,
   });
 
   @override
@@ -30,15 +32,20 @@ class Tachej extends StatelessWidget {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) =>
-                  DetailTache(nom: nom, description: description, date: date),
+              builder: (context) => DetailTache(
+                nom: nom,
+                description: description,
+                date: date,
+                priority: priority,
+              ),
             ),
           );
         },
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('Tache: $nom',
+            Text(
+              'Tache: $nom',
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
